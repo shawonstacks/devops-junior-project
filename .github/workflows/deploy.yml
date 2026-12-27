@@ -1,0 +1,25 @@
+name: CI/CD Auto Deploy
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build-and-deploy:
+    runs-on: self-hosted
+
+    steps:
+      - name: Checkout Latest Code
+        uses: actions/checkout@v4
+
+      - name: Build New Docker Image
+        run: docker build -t my-web-app:latest .
+
+      - name: Stop & Remove Old Container
+        run: |
+          docker stop web-app-container || true
+          docker rm web-app-container || true
+
+      - name: Run New Container
+        run: docker run -d -p 8080:80 --name web-app-container my-web-app:latest
