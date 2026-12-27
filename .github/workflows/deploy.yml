@@ -20,7 +20,7 @@ jobs:
         run: |
           echo "Waiting for container to start.."
           sleep 5
-        STATUS=$(curl -s -o /dev/null -w "%{http_code}" http://localhost:8080)
+          STATUS=$(curl -s -o /dev/null -w "%{http_code}" http://localhost:8080)
         echo "HTTP Status Code: $STATUS"
         if [ "STATUS" ne 200 ]; then
         echo "Health check faild! Expected 200, got $STATUS"
